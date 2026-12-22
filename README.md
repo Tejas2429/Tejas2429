@@ -1,4 +1,4 @@
-![Tejas V — Machine learning, computer vision and developer tools](assets/banner.svg)
+![Tejas V — Machine learning, computer vision and developer tools](assets/tejas-orange-glass.png)
 
 I build Python tools that help developers choose APIs and inspect what AI agents can do. I also explore how different neural networks interpret the same image.
 
