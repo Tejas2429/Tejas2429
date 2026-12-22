@@ -1,0 +1,22 @@
+name: Refresh public repository stats
+on:
+  schedule:
+    - cron: '21 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/stats.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git add assets/stats.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public repository stats"
+          git push
